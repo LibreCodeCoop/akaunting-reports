@@ -1,21 +1,27 @@
 # SPDX-FileCopyrightText: 2026 LibreCode coop and contributors
 # SPDX-License-Identifier: AGPL-3.0-or-later
 version: 2
+
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: daily
+
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     labels:
       - dependencies
   - package-ecosystem: composer
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
   - package-ecosystem: composer
     directory: /vendor-bin/phpunit
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
     ignore:
       # PHPUnit 13 requires PHP >=8.4.1; the root Composer platform is PHP 8.3.
       # Continue receiving compatible PHPUnit 12.x updates.
@@ -24,5 +30,5 @@ updates:
           - ">=13.0.0"
   - package-ecosystem: composer
     directory: /vendor-bin/psalm
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
